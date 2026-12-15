@@ -35,6 +35,8 @@ def check_pdf_status(main_name):
 
     # Find all source files recursively and check their modification times
     for path in script_dir.rglob("*"):
+        if ".aux" in path.parts or ".git" in path.parts:
+            continue
         # Exclude the PDF file itself
         if path.suffix.lower() in source_extensions and path != pdf_file:
             mtime = path.stat().st_mtime

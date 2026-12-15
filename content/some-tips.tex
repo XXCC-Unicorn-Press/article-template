@@ -50,11 +50,13 @@ Similar to filenames, the labels should be descriptive and concise, reflecting t
 \Cref{fig:cross-references} is an example of how to use cross-references in \LaTeX.
 
 \begin{figure}[!ht]
+  \centering
   \begin{tcblisting}{listing only}
 \section{Introduction}
 \label{sec:introduction} % section name is often long, so we put \label on the next line
 
 \begin{figure}
+  \centering
   \includegraphics{example-image-golden}
   \caption{An example figure.}
   \label{fig:example} % caption is often long, so we put \label on the next line
@@ -90,8 +92,9 @@ You can also specify some additional data by typing \verb|\cite[...]{example-boo
 \subsection{Figures}
 
 Figures can be inserted by using \verb|\begin{figure} ... \end{figure}| environment.
-In this environment, there are usually three lines:
+In this environment, there are usually four lines:
 \begin{itemize}
+  \item \macro{\centering} $\to$ center the figure horizontally.
   \item \macro{\includegraphics} $\to$ the figure to insert and its size.
   \item \macro{\caption} $\to$ the caption of the figure.
   \item \macro{\label} $\to$ the label for cross-referencing the figure.

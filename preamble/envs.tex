@@ -1,69 +1,81 @@
 \usepackage{keytheorems}
 
-% Create a new theorem environment that shares the counter
-%   #1 - the name of the new environment
-%   #2 - the title of the new environment
-%   #3 - (optional) the ending symbol for the environment (defaults to empty)
-%   #4 - (optional) the cref name (defaults to \MakeLowercase{#2})
-%   #5 - (optional) the cref plural name (defaults to #4 + 's')
-%   #6 - (optional) the Cref name (defaults to #2)
-%   #7 - (optional) the Cref plural name (defaults to #6 + 's')
+%% KOMA-Script theorem styles
+\newkeytheoremstyle{koma-plain}{
+  headfont      = \sffamily\bfseries,
+  notefont      = \sffamily\mdseries,
+  notebraces    = {(}{)},
+  headpunct     = {.},
+  postheadspace = 0.5em,
+  bodyfont      = \itshape,
+  spaceabove    = 0.8\baselineskip plus 0.2\baselineskip minus 0.1\baselineskip,
+  spacebelow    = 0.8\baselineskip plus 0.2\baselineskip minus 0.1\baselineskip,
+}
+
+\newkeytheoremstyle{koma-definition}{
+  headfont      = \sffamily\bfseries,
+  notefont      = \sffamily\mdseries,
+  notebraces    = {(}{)},
+  headpunct     = {.},
+  postheadspace = 0.5em,
+  bodyfont      = \normalfont,
+  spaceabove    = 0.8\baselineskip plus 0.2\baselineskip minus 0.1\baselineskip,
+  spacebelow    = 0.8\baselineskip plus 0.2\baselineskip minus 0.1\baselineskip,
+}
+
+%% Create a theorem environment (numbered per section, sharing the theorem counter)
+%%   #1 - environment name
+%%   #2 - display title
+%%   #3 - (optional) ending QED symbol (default: empty)
+%%   #4 - (optional) singular lowercase reference name (default: \MakeLowercase{#2})
+%%   #5 - (optional) plural lowercase reference name (default: #4s)
+%%   #6 - (optional) singular capitalized reference name (default: #2)
+%%   #7 - (optional) plural capitalized reference name (default: #6s)
 \NewDocumentCommand{\newtheoremalias}{m m O{} O{\MakeLowercase{#2}} O{#4s} O{#2} O{#6s}}{%
-  \newkeytheorem{#1}[
-    sibling=table,
-    title={#2},
-    qed={#3} 
-  ]
+  \ifcsname c@theorem\endcsname
+    \newkeytheorem{#1}[
+      sibling = theorem,
+      title   = {#2},
+      qed     = {#3},
+    ]%
+  \else
+    \newkeytheorem{#1}[
+      parent = section,
+      title  = {#2},
+      qed    = {#3},
+    ]%
+  \fi
   \newkeytheorem{#1*}[
-    title={#2},
-    numbered=no,
-  ]
+    title    = {#2},
+    numbered = no,
+    qed      = {#3},
+  ]%
   \zcRefTypeSetup{#1}{
     name-sg = {#4},
     name-pl = {#5},
     Name-sg = {#6},
     Name-pl = {#7},
-  }
+  }%
 }
 
-%% Theorem styles.
-\newtheoremstyle{sans-plain}
-  {\topsep}
-  {\topsep}
-  {\itshape}
-  {}
-  {\sffamily\bfseries}
-  {.}
-  {.5em}
-  {}
-\newtheoremstyle{sans-definition}
-  {\topsep}
-  {\topsep}
-  {\normalfont}
-  {}
-  {\sffamily\bfseries}
-  {.}
-  {.5em}
-  {}
-
-%% Theorem environments
-\theoremstyle{sans-plain}
+%% Standard academic theorem environments
+\theoremstyle{koma-plain}
 \newtheoremalias{theorem}{Theorem}
 \newtheoremalias{lemma}{Lemma}
 \newtheoremalias{proposition}{Proposition}
 \newtheoremalias{corollary}{Corollary}[][corollary][corollaries][Corollary][Corollaries]
 
-\theoremstyle{sans-definition}
+\theoremstyle{koma-definition}
 \newtheoremalias{definition}{Definition}
 \newtheoremalias{example}{Example}
 \newtheoremalias{remark}{Remark}[$\lrcorner$]
 \newtheoremalias{question}{Question}
 \newtheoremalias{acknowledgement}{Acknowledgement}
 
-% todo notes
+%% Editorial TODO note with compile-time warning
 \newcommand{\todo}[1]{%
   \PackageWarning{TODO}{#1}%
-  \vspace{0.5em}%
-  \noindent\textcolor{red}{\textbf{TODO.}~#1}%
-  \vspace{0.5em}%
+  \par\addvspace{0.4\baselineskip}%
+  \noindent\textcolor{red!70!black}{\textsf{\textbf{TODO.}}~#1}%
+  \par\addvspace{0.4\baselineskip}%
 }

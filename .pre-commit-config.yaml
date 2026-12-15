@@ -1,9 +1,9 @@
 repos:
   - repo: local
     hooks:
-      - id: sync-svg-to-png
-        name: Export Inkscape SVG files to PNG
-        files: \.(svg|png)$
+      - id: sync-svg-to-pdf
+        name: Export Inkscape SVG files to PDF
+        files: ^figures/inkscape/.*\.(svg|pdf)$
         language: script
         entry: ./figures/inkscape/export.sh
         pass_filenames: true

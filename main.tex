@@ -1,6 +1,22 @@
-\documentclass[a4paper]{article}
+\ifdefined\precompiledpreamble\else
+\documentclass[
+  a4paper,
+  11pt,
+  DIV=12,
+  headinclude=true,
+  footinclude=false,
+  abstract=on,
+  bibliography=totoc,
+  numbers=noenddot,
+]{scrartcl}
 
 \input{preamble/main}
+\fi
+\ifdefined\dumpingpreamble
+  \let\dumpingpreamble\undefined
+  \def\precompiledpreamble{}%
+  \expandafter\dump
+\fi
 
 \begin{document}
 

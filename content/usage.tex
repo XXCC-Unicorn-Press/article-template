@@ -29,14 +29,17 @@ See \Cref{tab:metadata} for the description of each metadata.
 \begin{table}[!ht]
   \centering
 
-  \begin{tabular}{lp{0.5\textwidth}}
-    \hline\hline
+  \begin{tabular}{lp{0.55\textwidth}}
+    \toprule
     \textbf{Metadata} & \textbf{Description} \\
-    \hline
+    \midrule
     \verb|\doctitle| & The title displayed on the title page. You can use text formats or math equations. \\
     \verb|\doctitlestring| & The title written in the PDF metadata. This should be a pure string. \\
-    \verb|\docauthor| & The author. This should be a pure string \\
-    \hline\hline
+    \verb|\docauthor| & The author. This should be a pure string. \\
+    \verb|\docsubtitle| & (Optional) Subtitle displayed below the main title. \\
+    \verb|\docsubject| & (Optional) Subject or document type displayed above the title. \\
+    \verb|\docdate| & (Optional) Date displayed below the author; omitted by default. \\
+    \bottomrule
   \end{tabular}
 
   \caption{Metadata in \texttt{preamble/meta.tex}.}
@@ -48,13 +51,13 @@ See \Cref{tab:metadata} for the description of each metadata.
 The content of the paper is organized in the \dirbox{content/} directory.
 It is a good habit to create a new file per section and name the file after the section name.
 
-You should \macro{\input} the content files in \file{main.tex} in the order they appear in the paper.
+You should \macro{\input} the content files in \filebox{main.tex} in the order they appear in the paper.
 
 \subsection{Insert a figure}
 
-To insert a figure, first place the figure file in the \dirbox{figures/} directory, and then use \macro{\includegraphics} to include the figure in the content file.
+To insert a figure, place the figure file in \dirbox{figures/} and include it using \macro{\includegraphics} in your content file.
 
-If you are using Inkscape to create your figures, you can place the source files in \dirbox{figures/inkscape/} and run \custommacro{./figures/inkscape/export.sh} to export all the \filebox{.svg} files to \filebox{.png} files, which can be included in the document directly.
+If you use Inkscape, place the source files in \dirbox{figures/inkscape/} and export all \filebox{.svg} files to \filebox{.pdf} by running \custommacro{./figures/inkscape/export.sh}.
 
 See \Cref{sec:convenient-figure-management} for more details on figure management.
 

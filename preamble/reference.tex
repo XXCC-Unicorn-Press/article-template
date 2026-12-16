@@ -24,6 +24,6 @@
 \usepackage{zref-clever}
 \zcsetup{noabbrev}
 
-%% User-facing \cref and \Cref (accept optional * for backward compatibility)
-\NewDocumentCommand{\cref}{s O{} m}{\zcref[#2]{#3}}
-\NewDocumentCommand{\Cref}{s O{} m}{\zcref[S,#2]{#3}}
+%% User-facing \cref and \Cref
+\NewDocumentCommand{\cref}{O{} m}{\zcref[#1]{#2}}
+\NewDocumentCommand{\Cref}{O{} m}{\zcref[S,#1]{#2}}

@@ -97,6 +97,8 @@ See \Cref{tab:math-macros-declaration-helpers} for a summary of the available ma
 
 \begin{table}[!ht]
   \centering
+  \caption{Math macros declaration helpers.}
+  \label{tab:math-macros-declaration-helpers}
 
   \begin{tabular}{llll}
     \toprule
@@ -111,9 +113,6 @@ See \Cref{tab:math-macros-declaration-helpers} for a summary of the available ma
     \verb|\DeclareFraks| & \verb|\DeclareFraks{g}| & \verb|\gg| & \verb|\mathfrak{g}| \\
     \bottomrule
   \end{tabular}
-
-  \caption{Math macros declaration helpers.}
-  \label{tab:math-macros-declaration-helpers}
 \end{table}
 
 \subsubsection{Custom quotient macro}
@@ -175,7 +174,8 @@ See \Cref{fig:theorem-environments-and-cross-references} for an example of using
   $a^n + b^n = c^n$ for any integer $n > 2$.
 \end{theorem}
 \begin{remark} \label{rem:example-remark}
-  Remarks use upright body text and end with a corner symbol.
+  Unboxed upright environments (definitions, examples,
+  remarks, and questions) end with a lozenge symbol.
 \end{remark}
 
 References:
@@ -183,8 +183,7 @@ References:
   \item \custommacro{\cref} $\to$ \cref{thm:example-theorem}
         and \cref{rem:example-remark}
   \item \custommacro{\Cref} $\to$ \Cref{thm:example-theorem};
-        multiple: \Cref{thm:example-theorem,thm:fermats-last-theorem}
-        (\custommacro{\Cref*} also works).
+        multiple: \Cref{thm:example-theorem,thm:fermats-last-theorem}.
 \end{itemize}
   \end{tcblisting}
 
@@ -198,7 +197,7 @@ There is also a \custommacro{\todo} macro that you can use to add TODO notes in 
 
 The template follows KOMA-Script (\texttt{scrartcl}) typographic conventions for clean, publication-ready academic articles:
 \begin{itemize}
-  \item A4 paper with \texttt{typearea} proportions (\texttt{DIV=12}), 11\,pt \package{newpx} (\texttt{newpxtext}/\texttt{newpxmath}) fonts with \texttt{cmss} sans-serif headings and \package{eucal} calligraphic math, and \package{microtype} optical margin protrusion and expansion.
+  \item A4 paper with \texttt{typearea} proportions (\texttt{DIV=12}), 11\,pt \package{newpx} (\texttt{newpxtext}/\texttt{newpxmath}) fonts with \package{cabin} sans-serif headings and \package{eucal} calligraphic math, and \package{microtype} optical margin protrusion and expansion.
   \item Half-line paragraph spacing (\texttt{parskip=half}) with comfortable \verb|\linespread{1.1}| leading.
   \item Running section headers and centered page numbers via \package{scrlayer-scrpage}, suppressed on the title page.
   \item Sans-serif bold headings, theorem titles, and figure/table caption labels paired with serif body text.
